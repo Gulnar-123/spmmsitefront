@@ -1,0 +1,192 @@
+.admission-dashboard {
+    padding: 25px;
+    background: #f5f6fa;
+    min-height: 100vh;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #222;
+}
+
+.page-header p {
+    color: #777;
+    margin: 5px 0;
+}
+
+.refresh-btn {
+    background: #263c80;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    background: #e9efff;
+    color: #263c80;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.stat-card p {
+    color: #777;
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+.admission-card {
+    background: white;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.table-header h4 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 35px 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    color: #777;
+}
+
+table {
+    min-width: 900px;
+}
+
+table thead th {
+    background: #263c80;
+    color: white;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+table tbody td {
+    padding: 14px;
+    vertical-align: middle;
+}
+
+.student-name {
+    font-weight: 600;
+    color: #263c80;
+}
+
+.course-badge {
+    background: #e9efff;
+    color: #263c80;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+.loading,
+.no-records {
+    padding: 25px;
+    text-align: center;
+    color: #777;
+}
+
+.success-message {
+    background: #d1e7dd;
+    color: #0f5132;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #842029;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+@media(max-width: 768px) {
+
+    .page-header,
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .admission-dashboard {
+        padding: 15px;
+    }
+
+}

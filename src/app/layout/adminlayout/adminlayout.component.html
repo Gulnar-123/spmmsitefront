@@ -1,0 +1,37 @@
+<div class="page">
+    <!--sidebar-->
+    <div class="sidebar">
+        <ul>
+            <li>
+                <a routerLink="/admin/">Dashboard</a>
+            </li>
+            <li>
+                <a routerLink="/admin/mngadmission">Manage Admission</a>
+            </li>
+            <li>
+                <a routerLink="/admin/mngcourses">Manage Courses</a>
+            </li>
+            <li>
+                <a routerLink="/admin/mngenq">Manage Enquiries</a>
+            </li>
+            <li>
+                <a routerLink="/admin/mngfeedback">Manage Feedback</a>
+            </li>
+            <li>
+                <a routerLink="/admin/mngupcoming">Manage Upcoming Batches</a>
+            </li>
+            <li>
+                <a (click)="logout()">Logout</a>
+            </li>
+        </ul>
+    </div>
+    <!--main div-->
+    <div class="main-container">
+        <div class="top">
+            Welcome to Admin Dashboard
+        </div>
+        <div>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

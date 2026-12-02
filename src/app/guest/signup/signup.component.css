@@ -1,0 +1,43 @@
+* {
+    box-sizing: border-box;
+    padding: 0px;
+    margin: 0px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+    background-image: url('/onlinecourse (5).jpg');
+    background-size: 100% 100%;
+    height: 60vh;
+    padding-top: 40px;
+}
+
+.frm {
+    width: 30%;
+    margin: auto auto;
+    background-color: rgba(255, 255, 255, 0.812);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px white, 0px 0px 10px white;
+    color: rgb(100, 99, 99);
+}
+
+.frm h1 {
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'Arial Black';
+    padding-bottom: 10px;
+    border-bottom: solid 2px gray;
+}
+
+.frm label {
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.frm input[type=text],
+.frm input[type=password] {
+    width: 100%;
+    margin-bottom: 10px;
+}

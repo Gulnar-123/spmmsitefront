@@ -1,0 +1,212 @@
+<div class="container-fluid admission-dashboard">
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <div>
+            <h2>Admission Management</h2>
+
+            <p>Manage student admission enquiries</p>
+        </div>
+
+        <button class="refresh-btn" (click)="getAllAdmissions()">
+            <i class="bi bi-arrow-clockwise"></i>
+            Refresh
+        </button>
+
+    </div>
+
+
+    <!-- Messages -->
+
+    <div class="success-message" *ngIf="successMessage">
+        {{successMessage}}
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+        {{errorMessage}}
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div>
+                    <h3>{{admissions.length}}</h3>
+                    <p>Total Admissions</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+
+                <div>
+                    <h3>{{getCourseCount()}}</h3>
+                    <p>Different Courses</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
+                <div>
+                    <h3>{{filteredAdmissions.length}}</h3>
+                    <p>Displayed Records</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Admission Table -->
+
+    <div class="admission-card">
+
+        <div class="table-header">
+
+            <h4>All Student Admissions</h4>
+
+            <div class="search-box">
+
+                <input type="text" [(ngModel)]="searchText" (input)="searchAdmission()"
+                    placeholder="Search student, email, course...">
+
+                <i class="bi bi-search"></i>
+
+            </div>
+
+        </div>
+
+
+        <!-- Loading -->
+
+        <div class="loading" *ngIf="loading">
+
+            Loading admissions...
+
+        </div>
+
+
+        <!-- Table -->
+
+        <div class="table-responsive" *ngIf="!loading">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Sr.No</th>
+
+                        <th>Student Name</th>
+
+                        <th>Email</th>
+
+                        <th>Course</th>
+
+                        <th>College</th>
+
+                        <th>Admission Date</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr *ngFor="let a of filteredAdmissions; let i = index">
+
+                        <td>{{i + 1}}</td>
+
+                        <td class="student-name">
+
+                            {{a.studentname}}
+
+                        </td>
+
+                        <td>{{a.email}}</td>
+
+                        <td>
+
+                            <span class="course-badge">
+                                {{a.coursename}}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{a.collegename || 'Not Provided'}}
+                        </td>
+
+                        <td>
+                            {{getAdmissionDate(a)}}
+                        </td>
+
+                        <td>
+
+                            <button class="delete-btn" (click)="deleteAdmission(a.email)">
+
+                                <i class="bi bi-trash"></i>
+                                Delete
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- No Records -->
+
+                    <tr *ngIf="filteredAdmissions.length === 0">
+
+                        <td colspan="7" class="text-center no-records">
+
+                            No admission records found.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

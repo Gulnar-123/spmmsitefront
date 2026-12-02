@@ -1,0 +1,18 @@
+<div class="page">
+    <form class="frm" (ngSubmit)="submitdata()">
+        <h1>Sign Up</h1>
+        <label>Username</label>
+        <input type="text" placeholder="Enter username" name="name" [(ngModel)]="user.name"><br>
+        <label>Email</label>
+        <input type="email" placeholder="Enter Email Id" name="email" [(ngModel)]="user.email"><br>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter password" name="password" [(ngModel)]="user.password"><br>
+
+        <div style="text-align: center;">
+            <input type="submit" class="btn btn-success p-2">
+        </div>
+
+
+    </form>
+</div>

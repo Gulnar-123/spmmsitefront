@@ -1,0 +1,118 @@
+<div class="container py-5">
+
+    <!-- Page Heading -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">Our Professional Courses</h1>
+
+        <p class="text-muted">
+            Choose the right course to build your successful IT career.
+        </p>
+
+    </div>
+
+
+    <!-- Loading -->
+
+    <div class="text-center" *ngIf="loading">
+
+        <div class="spinner-border text-primary"></div>
+
+        <p class="mt-2">Loading Courses...</p>
+
+    </div>
+
+
+    <!-- Error Message -->
+
+    <div class="alert alert-danger text-center" *ngIf="errorMessage">
+
+        {{errorMessage}}
+
+    </div>
+
+
+    <!-- Courses -->
+
+    <div class="row g-4" *ngIf="!loading && !errorMessage">
+
+        <div class="col-lg-4 col-md-6" *ngFor="let c of courses">
+
+            <div class="card course-card h-100">
+
+
+                <!-- Course Image -->
+
+                <img [src]="SERVER_IMAGE_URL + c.image" class="card-img-top course-image" [alt]="c.name">
+
+
+                <!-- Course Details -->
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        {{c.name}}
+                    </h4>
+
+
+                    <div class="course-info">
+
+                        <p>
+                            <strong>Duration:</strong>
+                            {{c.duration}}
+                        </p>
+
+                        <p>
+                            <strong>Fees:</strong>
+                            ₹ {{c.fees}}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Syllabus -->
+
+                    <h6 class="fw-bold">Course Syllabus</h6>
+
+                    <p class="syllabus">
+
+                        {{c.syllabus}}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Footer -->
+
+                <div class="card-footer bg-white">
+
+                    <button class="btn btn-primary w-100" (click)="login()">
+
+                        Enquire Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- No Courses -->
+
+        <div class="col-12" *ngIf="courses.length === 0">
+
+            <div class="alert alert-info text-center">
+
+                No courses available currently.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,84 @@
+.container-fluid {
+    padding: 25px;
+    background: #f5f6fa;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-weight: 700;
+    color: #222;
+}
+
+.page-header p {
+    color: #777;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    background: #ffffff;
+    padding: 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.card-header h4 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.form-control {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.btn-primary {
+    background: #263c80;
+    border: none;
+    padding: 10px 25px;
+}
+
+.btn-primary:hover {
+    background: #182b63;
+}
+
+.btn-danger {
+    padding: 6px 15px;
+}
+
+table th {
+    background: #263c80;
+    color: white;
+    white-space: nowrap;
+}
+
+table td {
+    vertical-align: middle;
+}
+
+table img {
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.syllabus {
+    min-width: 200px;
+    max-width: 300px;
+    white-space: normal;
+}

@@ -1,0 +1,104 @@
+<section class="testimonial-section">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <div class="section-heading">
+
+            <span class="sub-heading">
+                STUDENT EXPERIENCES
+            </span>
+
+            <h2>
+                What Our Students Say
+            </h2>
+
+            <p>
+                Hear from our students about their learning
+                experience at Innovation Computer Academy.
+            </p>
+
+        </div>
+
+
+        <!-- Loading -->
+
+        <div class="loading" *ngIf="loading">
+
+            Loading testimonials...
+
+        </div>
+
+
+        <!-- Error -->
+
+        <div class="error-message" *ngIf="errorMessage">
+
+            {{errorMessage}}
+
+        </div>
+
+
+        <!-- Testimonial Cards -->
+
+        <div class="testimonial-grid" *ngIf="!loading && !errorMessage">
+
+            <div class="testimonial-card" *ngFor="let f of feedbacks">
+
+                <!-- Student Profile -->
+
+                <div class="student-info">
+
+                    <div class="student-avatar">
+
+                        {{getInitials(f.studentname)}}
+
+                    </div>
+
+                    <div>
+
+                        <h4>{{f.studentname}}</h4>
+
+                        <span>Our Student</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Stars -->
+
+                <div class="stars" aria-label="Student testimonial">
+                    ★★★★★
+                </div>
+
+
+                <!-- Feedback -->
+
+                <p class="feedback-message">
+
+                    "{{f.message}}"
+
+                </p>
+
+            </div>
+
+
+            <!-- No Feedback -->
+
+            <div class="no-feedback" *ngIf="feedbacks.length === 0">
+
+                <h4>Be our first reviewer!</h4>
+
+                <p>
+                    Student testimonials will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

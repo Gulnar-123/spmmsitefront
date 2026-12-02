@@ -1,0 +1,517 @@
+<div class="dashboard-container">
+
+
+    <!-- ================================= -->
+    <!-- DASHBOARD HEADER -->
+    <!-- ================================= -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h2>Admin Dashboard</h2>
+
+            <p>
+                Welcome to Innovation Computer Academy.
+                Here's your institute overview.
+            </p>
+
+        </div>
+
+
+        <button class="refresh-btn" (click)="loadDashboard()" [disabled]="loading">
+
+            <i class="bi bi-arrow-clockwise"></i>
+
+            {{loading ? 'Loading...' : 'Refresh'}}
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- ERROR MESSAGE -->
+    <!-- ================================= -->
+
+    <div class="alert alert-danger" *ngIf="errorMessage">
+
+        {{errorMessage}}
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- LOADING -->
+    <!-- ================================= -->
+
+    <div class="loading-section" *ngIf="loading">
+
+        <div class="spinner-border text-primary"></div>
+
+        <p>Loading dashboard information...</p>
+
+    </div>
+
+
+
+    <div *ngIf="!loading">
+
+
+        <!-- ================================= -->
+        <!-- STATISTICS CARDS -->
+        <!-- ================================= -->
+
+        <div class="stats-grid">
+
+
+            <!-- USERS -->
+
+            <div class="stat-card users-card">
+
+                <div class="stat-content">
+
+                    <div>
+
+                        <p>Total Students / Users</p>
+
+                        <h2>{{totalUsers}}</h2>
+
+                        <span>Registered users</span>
+
+                    </div>
+
+                    <div class="stat-icon">
+
+                        <i class="bi bi-people-fill"></i>
+
+                    </div>
+
+                </div>
+
+                <a routerLink="/admin/users">
+                    View Users
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+
+            <!-- COURSES -->
+
+            <div class="stat-card courses-card">
+
+                <div class="stat-content">
+
+                    <div>
+
+                        <p>Total Courses</p>
+
+                        <h2>{{totalCourses}}</h2>
+
+                        <span>Available courses</span>
+
+                    </div>
+
+                    <div class="stat-icon">
+
+                        <i class="bi bi-book-fill"></i>
+
+                    </div>
+
+                </div>
+
+                <a routerLink="/admin/courses">
+                    View Courses
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+
+            <!-- ADMISSIONS -->
+
+            <div class="stat-card admissions-card">
+
+                <div class="stat-content">
+
+                    <div>
+
+                        <p>Total Admissions</p>
+
+                        <h2>{{totalAdmissions}}</h2>
+
+                        <span>Student enquiries</span>
+
+                    </div>
+
+                    <div class="stat-icon">
+
+                        <i class="bi bi-mortarboard-fill"></i>
+
+                    </div>
+
+                </div>
+
+                <a routerLink="/admin/admissions">
+                    View Admissions
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- FEEDBACK -->
+
+            <div class="stat-card feedback-card">
+
+                <div class="stat-content">
+
+                    <div>
+
+                        <p>Total Feedback</p>
+
+                        <h2>{{totalFeedbacks}}</h2>
+
+                        <span>Student reviews</span>
+
+                    </div>
+
+                    <div class="stat-icon">
+
+                        <i class="bi bi-chat-left-text-fill"></i>
+
+                    </div>
+
+                </div>
+
+                <a routerLink="/admin/feedback">
+                    View Feedback
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================================= -->
+        <!-- RECENT USERS -->
+        <!-- ================================= -->
+
+        <div class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h4>Recent Registered Users</h4>
+
+                    <p>Latest student registrations</p>
+
+                </div>
+
+                <a routerLink="/admin/users">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student</th>
+
+                            <th>Email</th>
+
+                            <th>Role</th>
+
+                            <th>Registration Date</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr *ngFor="let u of getRecentUsers()">
+
+                            <td>
+
+                                <div class="user-info">
+
+                                    <div class="avatar">
+
+                                        {{getInitials(u.name)}}
+
+                                    </div>
+
+                                    <strong>{{u.name}}</strong>
+
+                                </div>
+
+                            </td>
+
+                            <td>{{u.email}}</td>
+
+                            <td>
+
+                                <span class="status-badge">
+                                    {{u.role}}
+                                </span>
+
+                            </td>
+
+                            <td>{{formatDate(u.createdAt)}}</td>
+
+                        </tr>
+
+
+                        <tr *ngIf="getRecentUsers().length === 0">
+
+                            <td colspan="4" class="empty-data">
+
+                                No registered users found.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================= -->
+        <!-- RECENT ADMISSIONS -->
+        <!-- ================================= -->
+
+        <div class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h4>Recent Admissions</h4>
+
+                    <p>Latest student admission enquiries</p>
+
+                </div>
+
+                <a routerLink="/admin/admissions">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+
+                            <th>Email</th>
+
+                            <th>Course</th>
+
+                            <th>College</th>
+
+
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr *ngFor="let a of getRecentAdmissions()">
+
+                            <td>{{a.studentname}}</td>
+
+                            <td>{{a.email}}</td>
+
+                            <td>
+
+                                <span class="course-badge">
+
+                                    {{a.coursename}}
+
+                                </span>
+
+                            </td>
+
+                            <td>{{a.collegename || 'N/A'}}</td>
+
+
+
+                        </tr>
+
+
+                        <tr *ngIf="getRecentAdmissions().length === 0">
+
+                            <td colspan="5" class="empty-data">
+
+                                No admissions available.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================= -->
+        <!-- COURSES -->
+        <!-- ================================= -->
+
+        <div class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h4>Available Courses</h4>
+
+                    <p>Courses offered by your academy</p>
+
+                </div>
+
+                <a routerLink="/admin/courses">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="course-grid">
+
+                <div class="course-item" *ngFor="let c of courses">
+
+                    <div class="course-image">
+
+                        <img [src]="'http://localhost:5000/' + c.image" [alt]="c.name">
+
+                    </div>
+
+
+                    <div class="course-details">
+
+                        <h5>{{c.name}}</h5>
+
+                        <p>{{c.duration}}</p>
+
+                        <strong>
+                            ₹ {{c.fees | number}}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="empty-data" *ngIf="courses.length === 0">
+
+                    No courses available.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================= -->
+        <!-- RECENT FEEDBACK -->
+        <!-- ================================= -->
+
+        <div class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h4>Recent Student Feedback</h4>
+
+                    <p>What students say about your academy</p>
+
+                </div>
+
+                <a routerLink="/admin/feedback">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="feedback-list">
+
+                <div class="feedback-item" *ngFor="let f of getRecentFeedbacks()">
+
+                    <div class="feedback-avatar">
+
+                        {{getInitials(f.studentname)}}
+
+                    </div>
+
+
+                    <div class="feedback-content">
+
+                        <h5>{{f.studentname}}</h5>
+
+                        <p>{{f.message}}</p>
+
+
+                    </div>
+
+                </div>
+
+
+                <div class="empty-data" *ngIf="feedbacks.length === 0">
+
+                    No feedback available.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
